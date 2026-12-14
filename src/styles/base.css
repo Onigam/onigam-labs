@@ -25,6 +25,10 @@
   --storage: #6b4fd8;
   --storage-ink: #5a3fc4;
 
+  /* the backdrop of every thumbnail, the same in both themes */
+  --studio-1: #f5f6f2;
+  --studio-2: #d6dbd6;
+
   --shadow: 0 1px 0 rgb(18 32 43 / 0.05), 0 22px 44px -28px rgb(18 32 43 / 0.4);
   --radius: 14px;
   --radius-s: 8px;

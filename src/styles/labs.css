@@ -124,12 +124,16 @@
   transform: translateY(-3px);
   border-color: var(--line-2);
 }
+.lab__top {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+/* the thumbnails are cut out on a transparent ground (scripts/lib/capture.mjs): this is the backdrop of them all */
 .lab__shot {
   display: block;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: var(--bg-2);
-  border-bottom: 1px solid var(--line);
+  background: radial-gradient(120% 90% at 50% 35%, var(--studio-1), var(--studio-2));
 }
 .lab__shot img {
   width: 100%;
@@ -139,6 +143,34 @@
 }
 .lab:hover .lab__shot img {
   transform: scale(1.035);
+}
+.lab__film {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px 0 13px;
+  border-radius: 999px;
+  background: #12202b;
+  color: #fff;
+  font-size: 0.92rem;
+  font-weight: 540;
+  text-decoration: none;
+  transition: background-color 0.15s;
+}
+.lab__film:hover {
+  background: #23394a;
+}
+.lab__film svg {
+  width: 18px;
+  height: 18px;
+}
+.lab__film .mono {
+  font-size: 0.86rem;
+  opacity: 0.8;
 }
 .lab__shot--empty {
   display: grid;
@@ -160,7 +192,6 @@
   gap: 14px;
   padding: 22px 22px 24px;
 }
-/* the title block and the buttons sit at the bottom, so they line up from one card to the next */
 .lab__title {
   font-size: 1.55rem;
   font-weight: 600;
@@ -256,6 +287,16 @@
   color: var(--ink-2);
   font-weight: 450;
 }
+/* on a phone, "Intermédiaire" must stay beside its pips: a second line would make that card's block taller than the others */
+@media (max-width: 480px) {
+  .plate dd {
+    column-gap: 6px;
+    font-size: 0.88rem;
+  }
+  .plate > div {
+    padding-inline: 10px;
+  }
+}
 .pips {
   display: inline-flex;
   gap: 3px;
@@ -270,10 +311,42 @@
   background: var(--accent);
 }
 .lab__actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 10px;
   padding-top: 8px;
+}
+.lab__actions .btn {
+  padding: 0 12px;
+  white-space: nowrap;
+}
+
+/* The cards of a row share their lines: picture, title, tagline, tags, title block, buttons. Each line is as tall as its
+   tallest one, so the same thing sits at the same height from one card to the next. */
+@supports (grid-template-rows: subgrid) {
+  .grid--live {
+    row-gap: 0;
+  }
+  .grid--live .lab {
+    display: grid;
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+    margin-bottom: 24px;
+  }
+  .grid--live .lab__body {
+    display: grid;
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+  .grid--live .lab__body > * + * {
+    margin-top: 14px;
+  }
+  .grid--live .chips {
+    align-content: start;
+  }
 }
 
 @media (min-width: 860px) {
@@ -282,11 +355,14 @@
     display: grid;
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
-  .grid--building .lab__shot {
-    aspect-ratio: auto;
-    min-height: 280px;
+  .grid--building .lab__top {
     border-bottom: 0;
     border-right: 1px solid var(--line);
+  }
+  .grid--building .lab__shot {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 280px;
   }
   .grid--building .lab__body {
     padding: 32px;

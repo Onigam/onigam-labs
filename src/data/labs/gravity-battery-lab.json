@@ -2,7 +2,10 @@
   "slug": "gravity-battery-lab",
   "order": 5,
   "status": "live",
-  "title": { "fr": "Labo de la gravité", "en": "Gravity Storage Lab" },
+  "title": {
+    "fr": "Labo de la gravité",
+    "en": "Gravity Storage Lab"
+  },
   "tagline": {
     "fr": "Une tour de 20 tonnes pour un seul kilowattheure : ce que la gravité peut stocker, et ce qu’elle ne peut pas",
     "en": "A 20-tonne tower for one kilowatt-hour: what gravity can store, and what it can’t"
@@ -16,7 +19,15 @@
   "liveUrl": "https://gravity-battery-lab.onigam.io",
   "thumbnail": "gravity-battery-lab",
   "repoUrl": "https://github.com/Onigam/gravity-battery-lab",
-  "capture": { "scene": "tower", "zoom": 2.2, "focus": [0.5, 0.72] },
+  "capture": {
+    "scene": "tower",
+    "view": [6, 8],
+    "fit": ["weight-carrier", "hook-block", "end-buffer"],
+    "run": 0.7,
+    "settings": {
+      "timeScale": 60
+    }
+  },
   "sources": [
     {
       "title": "DIY Gravity Battery: Unexpected Results!",

@@ -114,6 +114,8 @@ export const fr = {
     biology: 'Biologie',
     thermosiphon: 'Thermosiphon',
     fire: 'Feu',
+    gas: 'Gaz',
+    engine: 'Moteur',
   } as Record<string, string>,
   inside: {
     title: 'Dans chaque lab',

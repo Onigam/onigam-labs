@@ -24,7 +24,11 @@ cramped and was dropped).
 **Type.** Space Grotesk variable for everything, as in the labs; titles at weight 600 with only a hair of negative tracking
 (−0.012em) and a 1.06 line height, body at 400 with 1.6. JetBrains Mono only for figures that are really measures: time, languages, the diameter on the drawing.
 
-**Structure carries information.** A card ends with a _title block_ like a drawing sheet (level, time, languages, spoken guide).
+**One studio for every thumbnail.** The machines are cut out, lit by the same three lights, and stand on one backdrop drawn in CSS
+(`--studio-1`, `--studio-2`), the same in both themes. Each picture shows the lab's key system, not the whole installation.
+
+**Structure carries information.** The cards of a row share their lines (subgrid): a title, a title block or a button sits at
+the same height in all of them. The film is a pill on the picture, so a card without one keeps the same buttons. A card ends with a _title block_ like a drawing sheet (level, time, languages, spoken guide).
 "Inside every lab" is a nomenclature (a list of designations). Numbers appear only where there is a sequence (the three steps).
 
 **Motion.** Three places, each answering a purpose: the hero (draws in, then follows the scroll), the card hover (a small lift and

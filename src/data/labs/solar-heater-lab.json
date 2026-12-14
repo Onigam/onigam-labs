@@ -2,7 +2,10 @@
   "slug": "solar-heater-lab",
   "order": 7,
   "status": "live",
-  "title": { "fr": "Chauffe-eau solaire", "en": "Solar Water Heater" },
+  "title": {
+    "fr": "Chauffe-eau solaire",
+    "en": "Solar Water Heater"
+  },
   "tagline": {
     "fr": "Sans pompe, en 3D : le capteur, le ballon, la nuit, la douche",
     "en": "With no pump, in 3D: the collector, the tank, the night, the shower"
@@ -16,7 +19,10 @@
   "liveUrl": "https://solar-heater-lab.onigam.io",
   "thumbnail": "solar-heater-lab",
   "repoUrl": "https://github.com/Onigam/solar-heater-lab",
-  "capture": { "scene": "rig" },
+  "capture": {
+    "scene": "rig",
+    "hide": ["^test-stand"]
+  },
   "sources": [
     {
       "title": "Introduction to thermosiphon solar thermal systems",

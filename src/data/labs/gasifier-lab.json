@@ -20,7 +20,9 @@
   "thumbnail": "gasifier-lab",
   "repoUrl": "https://github.com/Onigam/gasifier-lab",
   "capture": {
-    "scene": "gasifier"
+    "scene": "gasifier",
+    "fit": ["fire-box", "outer-casing", "pyrolysis-zone", "drying-zone", "ash-pit"],
+    "hide": ["^ramp-bar"]
   },
   "sources": [
     {

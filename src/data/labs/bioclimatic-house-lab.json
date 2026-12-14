@@ -20,7 +20,10 @@
   "thumbnail": "bioclimatic-house-lab",
   "repoUrl": "https://github.com/Onigam/bioclimatic-house-lab",
   "capture": {
-    "scene": "wall"
+    "scene": "wall",
+    "view": [54, 12],
+    "fit": ["lower-duct", "wall-thermocouples", "stool", "tile-stub"],
+    "hide": ["^(hills|boulder|sun)"]
   },
   "sources": [
     {

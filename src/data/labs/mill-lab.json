@@ -2,7 +2,10 @@
   "slug": "mill-lab",
   "order": 4,
   "status": "live",
-  "title": { "fr": "Mill Lab", "en": "Mill Lab" },
+  "title": {
+    "fr": "Mill Lab",
+    "en": "Mill Lab"
+  },
   "tagline": {
     "fr": "Une vis d’Archimède, une petite chute, de l’électricité",
     "en": "An Archimedes screw, a small head, electricity"
@@ -16,7 +19,11 @@
   "liveUrl": "https://mill-lab.onigam.io",
   "thumbnail": "mill-lab",
   "repoUrl": "https://github.com/Onigam/mill-lab",
-  "capture": { "scene": "screw", "cutaway": true, "zoom": 1.7, "focus": [0.46, 0.5] },
+  "capture": {
+    "scene": "screw",
+    "cutaway": true,
+    "fit": ["trough", "screw-core", "blade-module"]
+  },
   "sources": [
     {
       "title": "Autonomie : L’HYDROÉLECTRICITÉ du futur se trouve dans les vieux MOULINS d’hier",

@@ -2,7 +2,10 @@
   "slug": "sand-battery-lab",
   "order": 6,
   "status": "live",
-  "title": { "fr": "Labo de la batterie de sable", "en": "Sand Battery Lab" },
+  "title": {
+    "fr": "Labo de la batterie de sable",
+    "en": "Sand Battery Lab"
+  },
   "tagline": {
     "fr": "Le plus grand silo ne contient pas de sable : de la pierre, chauffée au courant bon marché, qui rend de la chaleur",
     "en": "The largest silo holds no sand: stone, heated by cheap current, that gives back heat"
@@ -16,7 +19,9 @@
   "liveUrl": "https://sand-battery-lab.onigam.io",
   "thumbnail": "sand-battery-lab",
   "repoUrl": "https://github.com/Onigam/sand-battery-lab",
-  "capture": { "scene": "silo", "zoom": 1.3, "focus": [0.49, 0.52] },
+  "capture": {
+    "scene": "silo"
+  },
   "sources": [
     {
       "title": "What Is a Sand Battery? Polar Night Energy’s Sand-based Thermal Energy Storage Explained",

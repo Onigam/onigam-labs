@@ -2,7 +2,10 @@
   "slug": "mass-heater-lab",
   "order": 8,
   "status": "live",
-  "title": { "fr": "Labo du poêle de masse", "en": "Mass Heater Lab" },
+  "title": {
+    "fr": "Labo du poêle de masse",
+    "en": "Mass Heater Lab"
+  },
   "tagline": {
     "fr": "Comment deux feux par jour peuvent-ils chauffer une maison ? Surtout par la maison",
     "en": "How can two fires a day heat a house? Mostly by the house"
@@ -15,9 +18,18 @@
   "spokenGuide": ["fr", "en"],
   "liveUrl": "https://mass-heater-lab.onigam.io",
   "thumbnail": "mass-heater-lab",
-  "film": { "id": "dHN1wte2lZM", "seconds": 341 },
+  "film": {
+    "id": "dHN1wte2lZM",
+    "seconds": 341
+  },
   "repoUrl": "https://github.com/Onigam/mass-heater-lab",
-  "capture": { "scene": "fire-core", "zoom": 1.2, "focus": [0.55, 0.43] },
+  "capture": {
+    "scene": "fire-core",
+    "view": [12, 13],
+    "bleed": ["^(cob|duct|bench|cleanout|gas|flame|mouth|Mesh)"],
+    "hide": ["^(exterior|hearth-slab|inner-stone-wall|furniture|dressing|flue-)"],
+    "run": 3
+  },
   "sources": [
     {
       "title": "wood burning stoves - super efficient rocket mass heater",

@@ -1,7 +1,7 @@
 import { LABS } from '../data/labs';
 import { DOMAINS, THUMB_WIDTHS, type Domain, type LabEntry, type Lang, type Status } from '../data/schema';
 import { DICTS, PATHS, PRIVACY_PATHS, type Dict } from '../i18n';
-import { esc } from './html';
+import { esc, frenchSpaces } from './html';
 import { clock } from './format';
 import { ICONS, markSvg } from './icons';
 import { runnerSvg } from './runner';
@@ -113,25 +113,26 @@ function duration(seconds: number): string {
 }
 
 function card(lab: LabEntry, lang: Lang, t: Dict): string {
-  const title = lab.title[lang];
+  const words = (text: string): string => (lang === 'fr' ? frenchSpaces(text) : text);
+  const title = words(lab.title[lang]);
   const live = lab.status === 'live';
   const shot = live
     ? `<a class="lab__shot" href="${esc(lab.liveUrl ?? '#')}" tabindex="-1" aria-hidden="true">${thumb(lab, lang)}</a>`
     : `<div class="lab__shot lab__shot--empty" aria-hidden="true"><span class="mono">${esc(t.card.inProgress)}</span></div>`;
+  // on the picture rather than among the buttons: a card with a film keeps the same buttons in the same place as one without
+  const film =
+    live && lab.film
+      ? `<a class="lab__film" href="https://www.youtube.com/watch?v=${esc(lab.film.id)}">${ICONS.play}${esc(t.card.film)}<span class="mono">${duration(lab.film.seconds)}</span><span class="vh">${esc(t.card.forLab(title))}</span></a>`
+      : '';
   const actions = live
     ? `<a class="btn btn--primary" href="${esc(lab.liveUrl ?? '#')}">${esc(t.card.open)}<span class="vh">${esc(t.card.forLab(title))}</span></a>
-       <a class="btn" href="${esc(lab.repoUrl ?? '#')}">${ICONS.github}${esc(t.card.source)}<span class="vh">${esc(t.card.forLab(title))}</span></a>${
-         lab.film
-           ? `
-       <a class="btn" href="https://www.youtube.com/watch?v=${esc(lab.film.id)}">${ICONS.play}${esc(t.card.film)}<span class="mono">${duration(lab.film.seconds)}</span><span class="vh">${esc(t.card.forLab(title))}</span></a>`
-           : ''
-       }`
+       <a class="btn" href="${esc(lab.repoUrl ?? '#')}">${ICONS.github}${esc(t.card.source)}<span class="vh">${esc(t.card.forLab(title))}</span></a>`
     : `<a class="btn" href="${esc(lab.repoUrl ?? '#')}">${ICONS.github}${esc(t.card.follow)}<span class="vh">${esc(t.card.forLab(title))}</span></a>`;
   return `<article class="lab lab--${lab.status}" data-lab="${esc(lab.slug)}" data-domains="${lab.domains.join(' ')}">
-  ${shot}
+  <div class="lab__top">${shot}${film}</div>
   <div class="lab__body">
     <h4 class="lab__title">${esc(title)}</h4>
-    <p class="lab__tagline">${esc(lab.tagline[lang])}</p>
+    <p class="lab__tagline">${esc(words(lab.tagline[lang]))}</p>
     ${chips(lab, t)}
     ${plate(lab, t)}
     <div class="lab__actions">${actions}</div>

@@ -2,7 +2,10 @@
   "slug": "biodigester-lab",
   "order": 9,
   "status": "live",
-  "title": { "fr": "Biodigesteur", "en": "Biodigester" },
+  "title": {
+    "fr": "Biodigesteur",
+    "en": "Biodigester"
+  },
   "tagline": {
     "fr": "Des restes de cuisine à la flamme, en 3D : la cloche, la vie dans la cuve, le gaz et ses limites",
     "en": "From kitchen scraps to a flame, in 3D: the bell, the life in the tank, the gas and its limits"
@@ -15,9 +18,15 @@
   "spokenGuide": ["fr", "en"],
   "liveUrl": "https://biodigester-lab.onigam.io",
   "thumbnail": "biodigester-lab",
-  "film": { "id": "CJ8ckr-30ag", "seconds": 350 },
+  "film": {
+    "id": "CJ8ckr-30ag",
+    "seconds": 350
+  },
   "repoUrl": "https://github.com/Onigam/biodigester-lab",
-  "capture": { "scene": "digester" },
+  "capture": {
+    "scene": "digester",
+    "fit": ["digester-tank", "gas-bell", "feed-funnel", "overflow-pipe", "pallet", "gas-tap"]
+  },
   "sources": [
     {
       "title": "How to produce biogas at home? - DIY Tutorial",

@@ -38,10 +38,20 @@ export interface LabEntry {
   repoUrl?: string;
   /** The channel's public film about this lab: the YouTube video id and its length in seconds. Set only once the film is public. */
   film?: { id: string; seconds: number };
-  /** Base name of the files in public/labs/: <thumbnail>-<lang>-720.webp and <thumbnail>-<lang>-1280.webp. */
+  /** Base name of the files in public/labs/: <thumbnail>-<lang>-560.webp and <thumbnail>-<lang>-1120.webp. */
   thumbnail?: string;
-  /** How `add-lab` frames the thumbnail: which world, how exploded (0 to 1), in section or not. Not shown on the site. */
-  capture?: { scene?: string; explode?: number; cutaway?: boolean; zoom?: number; focus?: [number, number] };
+  /** How `add-lab` takes the thumbnail, on the key system of the lab (see `Shot` in scripts/lib/capture.mjs). Not shown on the site. */
+  capture?: {
+    scene?: string;
+    explode?: number;
+    cutaway?: boolean;
+    view?: [number, number];
+    fit?: string[];
+    bleed?: string[];
+    hide?: string[];
+    run?: number;
+    settings?: Record<string, unknown>;
+  };
   sources: LabSource[];
 }
 

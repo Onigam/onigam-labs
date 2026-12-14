@@ -17,7 +17,7 @@ French and English.
 - **Hero**: a Pelton runner drawn as a technical diagram. As the page scrolls (the hero stays pinned on wide screens) it
   turns, comes apart and runs again, to show what a lab lets you do: explore, take apart, run. With reduced motion
   nothing moves by itself and the three steps become buttons.
-- **Gallery**: one card per lab with a thumbnail of its key device (centred, exploded or in section), tagline, domains
+- **Gallery**: one card per lab with a thumbnail of its key device (cut out on one backdrop, exploded or in section), tagline, domains
   (electricity, heat, water, storage), level, time, languages, a **spoken guide** badge (always labelled _synthetic
   voice_) and links to the live lab and its source. Labs in progress and labs to come are shown without dates.
 - **Inside every lab**, **About and credits** (sources by lab, safety, open code).
@@ -47,7 +47,7 @@ npm run add-lab <slug>            # e.g. npm run add-lab solar-heater-lab
 
 It reads the lab's `public/lab.json` (from `../<slug>` if you have the folder, else from `https://<slug>.onigam.io/lab.json`),
 finds which spoken guides it ships (its `audio/<lang>/manifest.json`), takes the **thumbnails** in both languages with headless
-Chrome (a few minutes: the 3D scene is rendered in software), writes the entry and checks it. Then:
+Chrome (about twenty seconds; it needs the lab's repository in `../<slug>`, installed), writes the entry and checks it. Then:
 
 ```bash
 npm run build                     # fails if an entry is incomplete
@@ -56,14 +56,18 @@ git add src/data/labs public/labs && git commit -m "Add <lab>" && git push    # 
 
 The card appears in the right group by itself (`live` → Online, `building` → In progress, `planned` → Coming).
 
-**Frame the thumbnail on the key device.** The shot is the 3D canvas only, cropped to 4:3. Choose the world, how exploded
-it is, and a zoom; the choice is saved in the entry so a refresh frames it the same way:
+**Frame the thumbnail on the key system.** A visitor must see at a glance what the lab is about: the wheel and its jet, the screw,
+the fire. The machine is cut out on a transparent ground, with the same light and lens for every lab, and the site draws the
+backdrop, so every card has the same one. It is taken from `origin/main` of `../<slug>`, the version that is online. Choose the
+world, exploded or in section, where the camera stands (degrees) and the parts to frame; the choice is saved in the entry:
 
 ```bash
-npm run add-lab pelton-lab -- --scene turbine --explode 0.65 --zoom 1.1 --focus 0.5,0.55
-npm run add-lab ram-pump-lab -- --scene ram --cutaway           # in section instead
+npm run add-lab pelton-lab -- --scene turbine --cutaway --view 26,14 --fit base,cover,buckets,rotor
 npm run add-lab <slug> -- --capture-only                         # only take the thumbnails again
 ```
+
+In the entry's `capture`, `hide` removes scenery, `bleed` lets a long pipe run out of the picture, and `run` (with `settings`)
+plays the simulation first, to catch the machine at work. Details at the top of `scripts/lib/capture.mjs`.
 
 (`--scene` is a world id of the lab, the one used in its URL hash: `https://pelton-lab.onigam.io/#turbine`.)
 
@@ -96,7 +100,7 @@ An entry looks like this (`src/data/schema.ts` is the reference, and the build c
   "liveUrl": "https://ram-pump-lab.onigam.io",
   "repoUrl": "https://github.com/Onigam/ram-pump-lab",
   "thumbnail": "ram-pump-lab",
-  "capture": { "scene": "ram", "explode": 0.6, "zoom": 1.35 },
+  "capture": { "scene": "ram", "cutaway": true },
   "sources": [{ "title": "…", "author": "…", "url": "https://…", "year": 2024 }]
 }
 ```
@@ -199,14 +203,18 @@ git add src/data/labs public/labs && git commit -m "Add <lab>" && git push    # 
 
 La carte apparaît toute seule dans le bon groupe (`live` → En ligne, `building` → En construction, `planned` → À venir).
 
-**Cadrer la vignette sur l’appareil clé.** La vue est le canevas 3D seul, recadré en 4:3. On choisit le monde, l’éclaté et le zoom ;
-le choix est gardé dans la fiche, donc un rafraîchissement cadre pareil :
+**Cadrer la vignette sur le système clé.** On doit voir d’un coup d’œil de quoi parle le lab : la roue et son jet, la vis, le feu.
+La machine est détourée sur fond transparent, avec la même lumière et la même optique pour tous les labs, et le site dessine le
+fond, donc toutes les cartes ont le même. Elle est prise dans `origin/main` de `../<slug>`, la version en ligne. On choisit le
+monde, l’éclaté ou la coupe, la place de la caméra (degrés) et les pièces à cadrer ; le choix est gardé dans la fiche :
 
 ```bash
-npm run add-lab pelton-lab -- --scene turbine --explode 0.65 --zoom 1.1 --focus 0.5,0.55
-npm run add-lab ram-pump-lab -- --scene ram --cutaway           # en coupe plutôt
+npm run add-lab pelton-lab -- --scene turbine --cutaway --view 26,14 --fit base,cover,buckets,rotor
 npm run add-lab <slug> -- --capture-only                         # refaire seulement les vignettes
 ```
+
+Dans `capture`, `hide` retire du décor, `bleed` laisse un long tuyau sortir de l’image, et `run` (avec `settings`) joue d’abord la
+simulation, pour saisir la machine au travail. Détails en tête de `scripts/lib/capture.mjs`.
 
 (`--scene` est l’identifiant d’un monde du lab, celui de son adresse : `https://pelton-lab.onigam.io/#turbine`.)
 

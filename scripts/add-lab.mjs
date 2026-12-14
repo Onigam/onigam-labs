@@ -37,7 +37,8 @@ const HELP = `Usage: npm run add-lab <slug> [options]
   --domains a,b                    force the domains (electricity, heat, water, storage)
   --order <n>                      position inside its status group (default: after the others)
   Thumbnail framing, saved in the entry so a refresh frames it the same way:
-  --scene <id>  --explode <0..1>  --cutaway  --zoom <n>  --focus <x,y>
+  --scene <id>  --explode <0..1>  --cutaway  --view <azimuth,elevation>  --fit <part,part…>
+  (bleed, hide, run and settings: in the entry's "capture", see scripts/lib/capture.mjs)
   --no-capture                     keep the thumbnails you have
   --capture-only                   only take the thumbnails again
   --all                            refresh every lab of the site from its lab.json (no thumbnails unless --capture-only)
@@ -55,8 +56,8 @@ const { values: v, positionals } = parseArgs({
     scene: { type: 'string' },
     explode: { type: 'string' },
     cutaway: { type: 'boolean' },
-    zoom: { type: 'string' },
-    focus: { type: 'string' },
+    view: { type: 'string' },
+    fit: { type: 'string' },
     'no-capture': { type: 'boolean' },
     'capture-only': { type: 'boolean' },
     all: { type: 'boolean' },
@@ -69,6 +70,8 @@ const fail = (msg) => {
   process.exit(1);
 };
 const readJson = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
+/** The lab's own repository, next to this one: the thumbnails are taken from its source. */
+const labDir = (slug) => path.resolve(ROOT, '..', slug);
 const entryPath = (slug) => path.join(LABS_DIR, `${slug}.json`);
 
 async function fetchJson(url) {
@@ -156,8 +159,8 @@ function framing(saved) {
   if (v.scene) capture.scene = v.scene;
   if (v.explode !== undefined) capture.explode = Number(v.explode);
   if (v.cutaway) capture.cutaway = true;
-  if (v.zoom) capture.zoom = Number(v.zoom);
-  if (v.focus) capture.focus = v.focus.split(',').map(Number);
+  if (v.view) capture.view = v.view.split(',').map(Number);
+  if (v.fit) capture.fit = v.fit.split(',');
   return capture;
 }
 
@@ -236,8 +239,8 @@ async function addLab(slug) {
   entry.sources = useLab && Array.isArray(lab.sources) && lab.sources.length ? lab.sources : (existing?.sources ?? []);
 
   if (status === 'live' && !v['no-capture']) {
-    console.log(`· taking the thumbnails of ${liveUrl} (a few minutes: Chrome renders the 3D scene in software)…`);
-    await captureLab({ url: liveUrl, slug, outDir: OUT_DIR, shot: capture });
+    console.log(`· taking the thumbnails of ${slug} (from origin/main of ../${slug})…`);
+    await captureLab({ slug, labDir: labDir(slug), outDir: OUT_DIR, shot: capture });
     entry.thumbnail = slug;
   }
   if (!entry.sources.length && status === 'live')
@@ -262,7 +265,7 @@ async function captureOnly(slug) {
   const entry = readJson(file);
   if (entry.status !== 'live') fail(`${slug} is not live: there is nothing to capture.`);
   const capture = framing(entry.capture);
-  await captureLab({ url: entry.liveUrl, slug, outDir: OUT_DIR, shot: capture });
+  await captureLab({ slug, labDir: labDir(slug), outDir: OUT_DIR, shot: capture });
   if (entry.thumbnail !== slug || JSON.stringify(capture) !== JSON.stringify(entry.capture ?? {})) {
     entry.thumbnail = slug;
     if (Object.keys(capture).length) entry.capture = capture;

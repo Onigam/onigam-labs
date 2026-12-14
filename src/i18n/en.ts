@@ -116,6 +116,8 @@ export const en: Dict = {
     biology: 'Biology',
     thermosiphon: 'Thermosiphon',
     fire: 'Fire',
+    gas: 'Gas',
+    engine: 'Engine',
   },
   inside: {
     title: 'Inside every lab',
