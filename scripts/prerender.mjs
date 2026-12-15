@@ -34,6 +34,21 @@ const THEME_SCRIPT = `document.documentElement.classList.add('js');try{var t=loc
 // Only the root page picks a language: an English browser (or an earlier choice of English) goes to /en/.
 const ROOT_SCRIPT = `try{var s=localStorage.getItem('onigam-labs:lang');var l=s||((navigator.languages&&navigator.languages[0])||navigator.language||'fr').slice(0,2).toLowerCase();if(l==='en'&&!/[?&]lang=fr/.test(location.search))location.replace('/en/'+location.search+location.hash)}catch(e){}`;
 const sha = (s) => `'sha256-${createHash('sha256').update(s).digest('base64')}'`;
+// Inline scripts of index.html itself (the Vercel Web Analytics queue): the home pages allow them by their exact hash.
+const TEMPLATE_SCRIPTS = [...template.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+// The privacy page runs no analytics: it drops these and the analytics loader.
+const ANALYTICS_TAGS = /\s*<script>[\s\S]*?<\/script>|\s*<script defer src="\/_vercel\/insights\/script\.js"><\/script>/g;
+
+/** Every inline script of a built page must be allowed by its own policy, or the browser blocks it. */
+function checkPolicy(html, name) {
+  const policy = html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)">/)?.[1] ?? '';
+  const scriptSrc = policy.replace(/&#39;|&apos;/g, "'").split(';').find((d) => d.trim().startsWith('script-src')) ?? '';
+  for (const m of html.matchAll(/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>([\s\S]*?)<\/script>/g))
+    if (!scriptSrc.includes(sha(m[1]))) throw new Error(`${name}: an inline script is not allowed by its policy: ${m[1].slice(0, 60)}`);
+  if (/<script[^>]*\bsrc="\//.test(html) && !scriptSrc.includes("'self'"))
+    throw new Error(`${name}: a script of the site is loaded but its policy has no 'self'`);
+  return html;
+}
 
 function head(lang) {
   const t = DICTS[lang];
@@ -57,7 +72,7 @@ function head(lang) {
       inLanguage: l.languages,
     })),
   };
-  const scripts = [THEME_SCRIPT, ...(lang === 'fr' ? [ROOT_SCRIPT] : [])];
+  const scripts = [THEME_SCRIPT, ...(lang === 'fr' ? [ROOT_SCRIPT] : []), ...TEMPLATE_SCRIPTS];
   const csp = [
     `default-src 'self'`,
     `script-src 'self' ${scripts.map(sha).join(' ')}`,
@@ -141,23 +156,25 @@ function privacyHead(lang) {
 }
 
 function privacyPage(lang) {
+  // the analytics tags go first: once the head is in, its own theme script would match too
   const html = template
+    .replace(ANALYTICS_TAGS, '')
     .replace('<html lang="fr">', `<html lang="${lang}">`)
     .replace('<!--head-->', privacyHead(lang))
     .replace(/\s*<script type="module"[^>]*><\/script>/, '')
     .replace('<div id="app"><!--app--></div>', `<div id="app">${renderPrivacy(lang, year)}</div>`);
-  if (html === template || /<script type="module"/.test(html))
+  if (html === template || /<script type="module"|_vercel\/insights/.test(html))
     throw new Error('the privacy page was not built from dist/index.html');
   return html;
 }
 
 fs.mkdirSync(path.join(dist, 'en'), { recursive: true });
-fs.writeFileSync(path.join(dist, 'index.html'), page('fr'));
-fs.writeFileSync(path.join(dist, 'en/index.html'), page('en'));
+fs.writeFileSync(path.join(dist, 'index.html'), checkPolicy(page('fr'), 'fr'));
+fs.writeFileSync(path.join(dist, 'en/index.html'), checkPolicy(page('en'), 'en'));
 for (const lang of ['fr', 'en']) {
   const file = path.join(dist, PRIVACY_PATHS[lang], 'index.html');
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, privacyPage(lang));
+  fs.writeFileSync(file, checkPolicy(privacyPage(lang), `privacy ${lang}`));
 }
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
